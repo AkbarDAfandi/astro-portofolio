@@ -5,7 +5,7 @@ export function GET() {
     `User-agent: *
 Allow: /
 
-Sitemap: ${site}/sitemap.xml
+Sitemap: ${site}/sitemap-index.xml
 `,
     {
       headers: {
