@@ -157,6 +157,13 @@ const ogImage = new URL(image, Astro.site ?? "https://akbarafandi.my.id").toStri
         <script>
             const versionBtn = document.getElementById("switch-version-btn");
             const V1_URL = "https://v1.akbarafandi.my.id";
+            const removeVersionOverlay = () => {
+                document.getElementById("version-transition-overlay")?.remove();
+            };
+
+            removeVersionOverlay();
+            window.addEventListener("pageshow", removeVersionOverlay);
+            window.addEventListener("pagehide", removeVersionOverlay);
 
             versionBtn?.addEventListener("click", () => {
                 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -166,11 +173,11 @@ const ogImage = new URL(image, Astro.site ?? "https://akbarafandi.my.id").toStri
                     return;
                 }
 
-                if (!document.getElementById("version-transition-overlay")) {
-                    const overlay = document.createElement("div");
-                    overlay.id = "version-transition-overlay";
-                    document.body.appendChild(overlay);
-                }
+                removeVersionOverlay();
+
+                const overlay = document.createElement("div");
+                overlay.id = "version-transition-overlay";
+                document.body.appendChild(overlay);
 
                 setTimeout(() => {
                     window.location.href = V1_URL;
