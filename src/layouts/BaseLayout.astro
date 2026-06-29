@@ -1,0 +1,354 @@
+---
+import "../assets/app.css";
+import { profile } from "../data/portofolio.ts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: "website" | "article";
+  image?: string;
+  publishedTime?: string;
+}
+
+const {
+  title = `${profile.name} - Portfolio`,
+  description = "Portfolio, projects, and writing from Akbar Afandi, an aspiring software engineer focused on Laravel, modern JavaScript, and homelab systems.",
+  ogType = "website",
+  image = profile.image,
+  publishedTime,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://akbarafandi.my.id").toString();
+const ogImage = new URL(image, Astro.site ?? "https://akbarafandi.my.id").toString();
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#5577ae" />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:site_name" content={profile.name} />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+        <script is:inline>
+            const savedTheme = localStorage.getItem("theme");
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme =
+                savedTheme ?? (prefersDark ? "dark" : "light");
+        </script>
+    </head>
+    <body class="min-h-screen">
+        <nav class="sticky top-0 z-40">
+            <div class="navbar border-b border-base-300 bg-base-100/95 px-6 shadow-sm backdrop-blur">
+                <div class="navbar-start">
+                    <a class="btn btn-ghost text-xl" href="/">Akbar Afandi</a>
+                </div>
+                <div class="navbar-center hidden lg:flex">
+                    <ul class="menu menu-horizontal px-1">
+                        <li><a href="/#about">About</a></li>
+                        <li><a href="/#experience">Experience</a></li>
+                        <li><a href="/#projects">Projects</a></li>
+                        <li><a href="/#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="navbar-end">
+                    <a class="btn" href="/#contact">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="min-h-[calc(100vh-9rem)]">
+            <slot />
+        </main>
+
+        <footer class="border-t border-base-300 bg-base-200 px-6 py-8">
+            <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 text-sm text-base-content/70 sm:flex-row sm:items-center sm:justify-between">
+                <p>
+                    © {new Date().getFullYear()} {profile.name}. All rights reserved.
+                </p>
+                <p>
+                    Built with{" "}
+                    <a class="link link-primary" href="https://astro.build/" target="_blank" rel="noreferrer">
+                        Astro
+                    </a>{" "}
+                    and a glass of coffee.
+                </p>
+            </div>
+        </footer>
+
+        <label
+            class="swap swap-rotate btn btn-circle btn-primary fixed bottom-6 right-6 z-50 shadow-lg"
+        >
+            <input
+                type="checkbox"
+                class="theme-controller"
+                value="dark"
+                aria-label="Toggle dark theme"
+                data-theme-toggle
+            />
+
+            <svg
+                class="swap-off h-6 w-6 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+            >
+                <path
+                    d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"
+                />
+            </svg>
+
+            <svg
+                class="swap-on h-6 w-6 fill-current"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+            >
+                <path
+                    d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"
+                />
+            </svg>
+        </label>
+
+        <script>
+            const themeToggle = document.querySelector("[data-theme-toggle]");
+
+            if (themeToggle instanceof HTMLInputElement) {
+                themeToggle.checked = document.documentElement.dataset.theme === "dark";
+
+                themeToggle.addEventListener("change", () => {
+                    const theme = themeToggle.checked ? "dark" : "light";
+                    document.documentElement.dataset.theme = theme;
+                    localStorage.setItem("theme", theme);
+                });
+            }
+        </script>
+        <div class="version-switcher" aria-label="Portfolio version switcher">
+            <span class="version-current">
+                <svg
+                    class="version-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-2.34-5.66L15 9h7V2l-2.92 2.92A9.96 9.96 0 0 0 12 2Zm1 5h-2v6l5 3 1-1.73-4-2.27V7Z"
+                    />
+                </svg>
+                v2 · 2026
+            </span>
+            <button class="version-link" id="switch-version-btn" type="button">
+                View v1 →
+            </button>
+        </div>
+
+        <script>
+            const versionBtn = document.getElementById("switch-version-btn");
+            const V1_URL = "https://v1.akbarafandi.my.id";
+
+            versionBtn?.addEventListener("click", () => {
+                const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                if (prefersReduced) {
+                    window.location.href = V1_URL;
+                    return;
+                }
+
+                if (!document.getElementById("version-transition-overlay")) {
+                    const overlay = document.createElement("div");
+                    overlay.id = "version-transition-overlay";
+                    document.body.appendChild(overlay);
+                }
+
+                setTimeout(() => {
+                    window.location.href = V1_URL;
+                }, 600);
+            });
+        </script>
+    </body>
+</html>
+
+<style>
+    .version-switcher {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 1.5rem;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        max-width: calc(100vw - 3rem);
+        padding: 0.5rem;
+        border: 1px solid var(--color-base-300);
+        border-radius: 999px;
+        background: color-mix(in oklch, var(--color-base-200) 92%, transparent);
+        color: var(--color-base-content);
+        box-shadow: 0 0.5rem 1.5rem color-mix(in oklch, var(--color-base-content) 10%, transparent);
+        backdrop-filter: blur(0.75rem);
+        transition:
+            transform 180ms ease,
+            box-shadow 180ms ease,
+            opacity 180ms ease;
+    }
+
+    .version-switcher:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.75rem 2rem color-mix(in oklch, var(--color-base-content) 14%, transparent);
+    }
+
+    .version-current {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding-inline: 0.35rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .version-icon {
+        width: 1rem;
+        height: 1rem;
+        flex: none;
+        fill: var(--color-primary);
+    }
+
+    .version-link {
+        border: 0;
+        border-radius: 999px;
+        background: var(--color-primary);
+        color: var(--color-primary-content);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1;
+        padding: 0.55rem 0.75rem;
+        white-space: nowrap;
+        transition:
+            opacity 180ms ease,
+            transform 180ms ease;
+    }
+
+    .version-link:hover,
+    .version-link:focus-visible {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    .version-link:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    :global(#version-transition-overlay) {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        overflow: hidden;
+        background: var(--color-base-100);
+        animation: version-fade-out 600ms ease forwards;
+        pointer-events: none;
+    }
+
+    :global(#version-transition-overlay::before) {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 30% 20%, color-mix(in oklch, var(--color-primary) 25%, transparent), transparent 24rem),
+            linear-gradient(90deg, transparent, color-mix(in oklch, var(--color-primary) 12%, transparent), transparent);
+        opacity: 0.45;
+        animation: version-static-shift 450ms steps(4, end) infinite;
+    }
+
+    :global(#version-transition-overlay::after) {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.06) 2px,
+            rgba(0, 0, 0, 0.06) 4px
+        );
+        mix-blend-mode: multiply;
+    }
+
+    @keyframes version-fade-out {
+        0% {
+            opacity: 0;
+        }
+        40% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes version-static-shift {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        25% {
+            transform: translate3d(1%, -1%, 0);
+        }
+        50% {
+            transform: translate3d(-1%, 1%, 0);
+        }
+        75% {
+            transform: translate3d(1%, 1%, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @media (max-width: 420px) {
+        .version-switcher {
+            bottom: 1rem;
+            left: 1rem;
+            max-width: calc(100vw - 5.5rem);
+            align-items: flex-start;
+            border-radius: 0.75rem;
+            flex-direction: column;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .version-switcher,
+        .version-link {
+            transition: none;
+        }
+
+        .version-switcher:hover,
+        .version-link:hover,
+        .version-link:focus-visible {
+            transform: none;
+        }
+
+        :global(#version-transition-overlay) {
+            animation: none;
+            opacity: 1;
+        }
+
+        :global(#version-transition-overlay::before) {
+            animation: none;
+        }
+    }
+</style>

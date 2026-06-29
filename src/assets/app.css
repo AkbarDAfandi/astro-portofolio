@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+    themes: light --default, dark --prefersdark;
+};
+
+@theme {
+    --color-text: #090b0f;
+    --color-background: #f2f4f8;
+    --color-primary: #5577ae;
+    --color-secondary: #98aed2;
+    --color-accent: #7b9acb;
+}
+
+:root,
+[data-theme="light"] {
+    --color-base-100: #f2f4f8;
+    --color-base-200: #e7ecf5;
+    --color-base-300: #d7e0ee;
+    --color-base-content: #090b0f;
+    --color-primary: #5577ae;
+    --color-primary-content: #f2f4f8;
+    --color-secondary: #98aed2;
+    --color-secondary-content: #090b0f;
+    --color-accent: #7b9acb;
+    --color-accent-content: #090b0f;
+    --color-neutral: #090b0f;
+    --color-neutral-content: #f2f4f8;
+}
+
+[data-theme="dark"] {
+    --color-base-100: #0d1117;
+    --color-base-200: #131920;
+    --color-base-300: #1a2230;
+    --color-base-content: #e8ecf4;
+    --color-primary: #5577ae;
+    --color-primary-content: #f2f4f8;
+    --color-secondary: #3a5278;
+    --color-secondary-content: #e8ecf4;
+    --color-accent: #7b9acb;
+    --color-accent-content: #0d1117;
+    --color-neutral: #e8ecf4;
+    --color-neutral-content: #0d1117;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: var(--color-base-100);
+        color: var(--color-base-content);
+        text-rendering: optimizeLegibility;
+    }
+}
