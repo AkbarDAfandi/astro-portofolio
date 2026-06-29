@@ -3,8 +3,8 @@ export const profile = {
   title: "Software Engineer | HomeLab Enthusiast | Photographer | Bilingual",
   domain: "akbarafandi.my.id",
   email: "hello@akbarafandi.my.id",
-  github: "https://github.com/akbarafandi",
-  linkedin: "https://www.linkedin.com/in/akbarafandi/",
+  github: "https://github.com/akbardafandi",
+  linkedin: "https://www.linkedin.com/in/akbar-afandi/",
   location: "Lumajang, Indonesia",
   image: "/profile-pic.webp",
   bio: [
