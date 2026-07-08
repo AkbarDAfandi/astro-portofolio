@@ -46,7 +46,7 @@ export const projects = [
     image: "/BellSync.webp",
     tags: ["Laravel", "PHP", "JS"],
     github: null,
-    demo: null,
+    demo: "https://bellsync.rexcloud.my.id/",
     learned: "Solo-built a real-time school bell system - admins schedule classes on the web app, and a connected device plays jingles through the physical announcement system on cue. Powered by Laravel, WebSockets, and Laravel Echo.",
   },
   {
@@ -64,7 +64,7 @@ export const projects = [
     image: "/LibTrack.webp",
     tags: ["Laravel", "MySQL", "PHP"],
     github: "https://github.com/AkbarDAfandi/libtrackphp",
-    demo: null,
+    demo: "https://libtrack.rexcloud.my.id",
     learned: "Built a library management system with real-time stock tracking - books with no available copies are automatically marked unavailable, and high-demand titles surface on the front page as trending. Built with PHP native and MySQL.",
   },
 ];
