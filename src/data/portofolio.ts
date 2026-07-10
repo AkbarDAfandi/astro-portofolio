@@ -55,7 +55,7 @@ export const projects = [
     image: "/Yearbook.webp",
     tags: ["Laravel", "MySQL", "Tailwind", "PHP"],
     github: "https://github.com/E-Yearbook/bts-smkn1lmj",
-    demo: null,
+    demo: "https://https://yearbook-smkn1lmj.com/",
     learned: "Contributed over two years in growing roles - Backend Supervisor in year one, overseeing backend development and code quality, then moved into a DevOps role in year two handling server setup, deployment pipeline, and CI/CD configuration.",
   },
   {
