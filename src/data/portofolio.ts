@@ -31,7 +31,7 @@ export const education = [
 export const experience = [
   {
     role: "Backend Intern",
-    company: "PT. Mascitra Teknologi Informasi (MASCITRA.COM)",
+    company: "PT. Mascitra Teknologi Indonesia (MASCITRA.COM)",
     period: "July 2025 - December 2025",
     highlights: [
       "Contributed to backend development for government and retail clients using PHP, Laravel, and CodeIgniter. Built a legislative tracking system from scratch, refactored POS workflow logic for a retail chain, and patched critical bugs in a village administration portal. Also served as an internal speaker on photography.",
